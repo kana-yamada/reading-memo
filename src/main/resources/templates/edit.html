@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>メモ編集</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+</head>
+<body>
+<div class="layout">
+    <div class="sidebar">
+        <h2>メニュー</h2>
+        <a th:href="@{/home}">ホーム</a>
+        <a th:href="@{/create}">新規作成</a>
+        <a th:href="@{/login}">ログアウト</a>
+    </div>
+
+    <div class="main">
+        <div class="container">
+            <h1>メモ編集</h1>
+
+            <form th:action="@{/edit/{id}(id=${memo.id})}"
+                  method="post"
+                  class="form-card">
+
+                <input type="text"
+                       name="title"
+                       th:value="${memo.title}"
+                       required>
+
+                <textarea name="content"
+                          rows="6"
+                          th:text="${memo.content}"
+                          required></textarea>
+
+                <select name="category">
+                    <option value="novel"
+                            th:selected="${memo.category == 'novel'}">小説</option>
+                    <option value="business"
+                            th:selected="${memo.category == 'business'}">ビジネス</option>
+                    <option value="other"
+                            th:selected="${memo.category == 'other'}">その他</option>
+                </select>
+
+                <button type="submit" class="btn">更新</button>
+            </form>
+
+            <a th:href="@{/show/{id}(id=${memo.id})}">
+                <button class="btn">戻る</button>
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

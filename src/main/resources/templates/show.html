@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>メモ詳細</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+</head>
+<body>
+<div class="layout">
+    <div class="sidebar">
+        <h2>メニュー</h2>
+        <a th:href="@{/home}">ホーム</a>
+        <a th:href="@{/create}">新規作成</a>
+        <a th:href="@{/login}">ログアウト</a>
+        <!--<div class="sidebar-bookshelf">
+            <img src="images/aisome_bookshelf_mono.png"
+                 alt="本棚アイコン"
+                 class="bookshelf-icon">
+        </div>-->
+    </div>
+    <div class="main">
+        <div class="container">
+            <h1>読書メモ詳細</h1>
+            <h2 th:text="'タイトル：' + ${memo.title}"></h2>
+            <p th:text="'カテゴリ：' + ${memo.category}"></p>
+            <p th:text="${memo.content}"></p>
+
+            <a th:href="@{/edit/{id}(id=${memo.id})}">
+                <button class="btn">編集</button>
+            </a>
+            <a th:href="@{/home}"><button class="btn">一覧に戻る</button></a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
